@@ -26,7 +26,7 @@ jobs:
         run: pnpm install --frozen-lockfile --strict-peer-dependencies
 
       - name: Update dependencies
-        run: pnpm up -r --latest
+        run: pnpm up -r --no-save
 
       - name: Lint
         run: pnpm lint
