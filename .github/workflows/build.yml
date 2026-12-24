@@ -12,38 +12,25 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Install Volta
-        run: |
-          curl https://get.volta.sh | bash
-          echo "$HOME/.volta/bin" >> $GITHUB_PATH
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
 
-      - name: Install Node.js with Volta
-        run: volta install node
-
-      - name: Set PNPM version
-        run: |
-          echo "PNPM_VERSION=$(jq -r '.packageManager' package.json | awk -F'@' '{print $2}')" >> $GITHUB_ENV
-
-      - name: Install pnpm using Volta
-        run: volta install pnpm@${{ env.PNPM_VERSION }}
-
-      - name: Get pnpm store directory
-        run: |
-          PNPM_STORE_PATH=$(pnpm store path --silent)
-          echo "PNPM_STORE_PATH=$PNPM_STORE_PATH" >> $GITHUB_ENV
-
-      - name: Setup pnpm cache
-        uses: actions/cache@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
         with:
-          path: ${{ env.PNPM_STORE_PATH }}
-          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-store-
+          node-version: lts/*
+          cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --strict-peer-dependencies
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
 
       - name: Build
         run: pnpm build

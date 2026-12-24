@@ -1,42 +1,38 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# Dependencies
+# dependencies
 node_modules
 .pnp
-.pnp.js
+.pnp.*
+.pnpm-store
 
-# Local env files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Testing
+# testing
 coverage
 
-# Turbo
-.turbo
-**/*turbo-lint.log
-
-# Vercel
-.vercel
-
-# Build Outputs
+# build outputs
 .next/
 out/
 build
 dist
+*.tsbuildinfo
+next-env.d.ts
 
-# IDEs
-.idea/
-.vscode/
+# turbo
+.turbo
+
+# env files
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# editors
+.idea
+.vscode/*
+!.vscode/extensions.json
 *.swp
 *.swo
 
-# Debug
-npm-debug.log*
-
-# Misc
+# misc
 .DS_Store
 *.pem
+*.log
