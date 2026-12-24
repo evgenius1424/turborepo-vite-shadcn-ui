@@ -5,26 +5,26 @@ import eslintConfigPrettier from "eslint-config-prettier"
 import onlyWarn from "eslint-plugin-only-warn"
 import turboPlugin from "eslint-plugin-turbo"
 
-/** @type {import("eslint").Linter.Config[]} */
+const require = createRequire(import.meta.url)
+
+/**
+ * A shared ESLint configuration for the repository.
+ *
+ * @type {import("eslint").Linter.Config[]}
+ */
 export const config = [
   js.configs.recommended,
   eslintConfigPrettier,
   {
-    files: ["**/*.{js,mjs,cjs,ts,mts,cts}"],
-    languageOptions: babelLanguageOptions(),
-  },
-  {
-    files: ["**/*.{jsx,tsx}"],
-    languageOptions: babelLanguageOptions(["jsx"]),
-  },
-  {
-    files: ["**/*.{ts,mts,cts,tsx}"],
-    rules: {
-      "no-undef": "off",
-      "no-unused-vars": "off",
+    languageOptions: {
+      parser: babelParser,
+      parserOptions: {
+        requireConfigFile: false,
+        babelOptions: {
+          presets: [require.resolve("@babel/preset-typescript")],
+        },
+      },
     },
-  },
-  {
     plugins: {
       turbo: turboPlugin,
     },
@@ -41,18 +41,3 @@ export const config = [
     ignores: ["dist/**"],
   },
 ]
-
-function babelLanguageOptions(plugins = []) {
-  const require = createRequire(import.meta.url)
-
-  return {
-    parser: babelParser,
-    parserOptions: {
-      requireConfigFile: false,
-      babelOptions: {
-        presets: [require.resolve("@babel/preset-typescript")],
-        parserOpts: { plugins },
-      },
-    },
-  }
-}

@@ -5,10 +5,20 @@ import globals from "globals"
 
 import { config as baseConfig } from "./base.js"
 
-/** @type {import("eslint").Linter.Config[]} */
+/**
+ * A custom ESLint configuration for libraries that use Next.js.
+ *
+ * @type {import("eslint").Linter.Config[]}
+ */
 export const nextJsConfig = [
   ...baseConfig,
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    ".next/**",
+    "out/**",
+    "build/**",
+    "next-env.d.ts",
+  ]),
   {
     languageOptions: {
       globals: {
